@@ -1,4 +1,4 @@
-// نقطة دخول السيرفر — مستشفى الياسين الطبي
+// نقطة دخول السيرفر — مجمع ناصر الطبي
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');

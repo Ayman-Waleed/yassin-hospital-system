@@ -14,7 +14,7 @@
 ## هيكلية المشروع
 
 ```
-Al-Yaseen/
+nasser-outpatient-clinics/
 ├── server.js                 نقطة دخول السيرفر
 ├── .env                      إعدادات الاتصال (انسخه من .env.example)
 ├── database/

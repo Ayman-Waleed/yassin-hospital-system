@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const navElement = document.getElementById("sidebar-nav");
     if (navElement) {
         // اللوجو أعلى السايدبار في كل صفحات الإدارة (نصه أبيض على شريط أخضر فيظهر على الخلفية الداكنة)
-        let html = `<div class="sidebar-logo"><img src="/site/pictures/لوجو الموقع.png" alt="لوجو الياسين الطبي"></div><h3>الياسين الطبي</h3><ul>`;
+        let html = `<div class="sidebar-logo"><img src="/site/pictures/لوجو الموقع.png" alt="لوجو مجمع ناصر الطبي"></div><h3>مجمع ناصر الطبي</h3><ul>`;
         menuItems.forEach(item => {
             const currentPath = window.location.pathname.split("/").pop();
             const isActive = currentPath === item.link ? 'class="active"' : '';

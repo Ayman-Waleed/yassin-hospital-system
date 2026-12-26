@@ -1,7 +1,7 @@
 {
-  "name": "al-yaseen",
+  "name": "nasser-outpatient-clinics",
   "version": "1.0.0",
-  "description": "نظام العيادات الخارجية - مستشفى الياسين / ناصر الطبي",
+  "description": "نظام العيادات الخارجية - مجمع ناصر الطبي",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

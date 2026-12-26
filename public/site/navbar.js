@@ -29,7 +29,7 @@ function imgStep(img) {
 const navbarHTML = `
 <nav class="navbar">
   <div class="navbar-inner">
-    <span class="navbar-brand-text">Mlidical AL yasin</span>
+    <span class="navbar-brand-text">مجمع ناصر الطبي</span>
     <ul class="nav-links">
       <li><a href="index.html">الرئيسية</a></li>
       <li><a href="about.html">من نحن</a></li>
