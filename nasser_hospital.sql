@@ -238,8 +238,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `password`, `role`, `status`, `last_login`, `created_at`) VALUES
-(1, 'admin', '123', 'مدير نظام', 'نشط', '2026-07-05 12:50:22', '2026-07-05 09:50:22'),
-(2, 'reception_1', '123456', 'موظف استقبال', 'نشط', '2026-07-05 12:50:22', '2026-07-05 09:50:22');
+(1, 'admin', 'SET-A-PASSWORD', 'مدير نظام', 'نشط', '2026-07-05 12:50:22', '2026-07-05 09:50:22'),
+(2, 'reception_1', 'SET-A-PASSWORD', 'موظف استقبال', 'نشط', '2026-07-05 12:50:22', '2026-07-05 09:50:22');
 
 --
 -- Indexes for dumped tables

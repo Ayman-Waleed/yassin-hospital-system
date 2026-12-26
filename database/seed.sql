@@ -2,9 +2,8 @@
 --  بيانات تجريبية واقعية — مجمع ناصر الطبي
 --  شغّل هذا الملف بعد schema.sql مباشرة.
 --
---  دخول لوحة الإدارة (مبسط على جهة الواجهة):
---      اسم المستخدم : admin
---      كلمة المرور  : 123
+--  دخول لوحة الإدارة: المستخدم admin بلا كلمة مرور جاهزة،
+--  عيّنها بعد الاستيراد (خطوة "تعيين كلمة مرور المدير" في README.md).
 -- =====================================================================
 USE nasser_hospital;
 
@@ -144,10 +143,9 @@ INSERT INTO complaints (patient_name, patient_phone, subject, complaint_text, ad
 
 -- ---------------------------------------------------------------------
 -- مستخدمو النظام (كما تعرضهم صفحة users.html)
---   كلمات المرور مشفرة bcrypt:
---     admin       → 123
---     reception_1 → 123456
+--   لا توجد كلمات مرور جاهزة: القيمة SET-A-PASSWORD لا تسمح بالدخول
+--   حتى تُستبدل بكلمة مرور مشفرة bcrypt (انظر README.md)
 -- ---------------------------------------------------------------------
 INSERT INTO users (username, password, role, status, last_login) VALUES
-    ('admin',       '$2b$10$nPrPwoYY8oDJFFmT1DPDCeF2HBcPDU2cBN7vt5Q./.SvNWLoYK3pC', 'مدير نظام',    'نشط', NOW()),
-    ('reception_1', '$2b$10$TFG6Iz.ZonsvJl3jUzewpuuZqZilfpHJGBYkLJ7SEL0EK5q1Va6t.', 'موظف استقبال', 'نشط', NOW());
+    ('admin',       'SET-A-PASSWORD', 'مدير نظام',    'نشط', NOW()),
+    ('reception_1', 'SET-A-PASSWORD', 'موظف استقبال', 'نشط', NOW());

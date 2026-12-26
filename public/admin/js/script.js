@@ -1,12 +1,18 @@
 const menuItems = [
     { name: "لوحة التحكم", link: "dashboard.html", icon: "📊" },
-    { name: "إدارة الأطباء", link: "doctors.html", icon: "👨‍⚕️" },
-    { name: "إدارة العيادات", link: "clinics.html", icon: "🏥" },
+    { name: "إدارة الأطباء", link: "doctors.html", icon: "👨‍⚕️", adminOnly: true },
+    { name: "إدارة العيادات", link: "clinics.html", icon: "🏥", adminOnly: true },
     { name: "المواعيد", link: "appointments.html", icon: "📅" },
     { name: "الشكاوى", link: "complaints.html", icon: "📧" },
-    { name: "المستخدمين", link: "users.html", icon: "👥" },
+    { name: "المستخدمين", link: "users.html", icon: "👥", adminOnly: true },
     { name: "تسجيل خروج", link: "#", icon: "🚪", action: "logout" }
 ];
+
+// صلاحية المستخدم الحالي (تُحفظ عند الدخول) — لإخفاء صفحات المدير من الواجهة فقط،
+// أما المنع الفعلي فعلى السيرفر في authMiddleware.js
+const userRole = localStorage.getItem("alyaseen_role");
+const isAdmin = userRole === "مدير نظام";
+const adminOnlyPages = menuItems.filter(item => item.adminOnly).map(item => item.link);
 
 // ===== أُضيف للربط مع الباك اند: تحويل تلقائي للبورت الصحيح =====
 // إذا فُتحت اللوحة من خادم آخر مثل Live Server (بورت 5500) فطلبات /api
@@ -32,8 +38,11 @@ const menuItems = [
 
     const page = window.location.pathname.split("/").pop();
     const isLoginPage = page === "index.html" || page === "";
-    if (!isLoginPage && localStorage.getItem("alyaseen_admin") !== "1") {
+    if (isLoginPage) return;
+    if (localStorage.getItem("alyaseen_admin") !== "1" || !userRole) {
         window.location.replace("index.html");
+    } else if (!isAdmin && adminOnlyPages.includes(page)) {
+        window.location.replace("dashboard.html");
     }
 })();
 
@@ -92,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navElement) {
         // اللوجو أعلى السايدبار في كل صفحات الإدارة (نصه أبيض على شريط أخضر فيظهر على الخلفية الداكنة)
         let html = `<div class="sidebar-logo"><img src="/site/pictures/لوجو الموقع.png" alt="لوجو مجمع ناصر الطبي"></div><h3>مجمع ناصر الطبي</h3><ul>`;
-        menuItems.forEach(item => {
+        menuItems.filter(item => isAdmin || !item.adminOnly).forEach(item => {
             const currentPath = window.location.pathname.split("/").pop();
             const isActive = currentPath === item.link ? 'class="active"' : '';
             const onClick = item.action === "logout" ? 'onclick="logout()"' : '';
@@ -100,6 +109,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         html += `</ul>`;
         navElement.innerHTML = html;
+    }
+
+    // غير المدير: اسم صلاحيته في الترويسة، وكروت الأطباء والعيادات للعرض دون رابط
+    if (navElement && !isAdmin) {
+        const userInfo = document.querySelector('.user-info');
+        if (userInfo && userRole) userInfo.textContent = `مرحباً، ${userRole}`;
+        document.querySelectorAll('.stat-card').forEach(card => {
+            if (adminOnlyPages.includes(card.getAttribute('href'))) card.removeAttribute('href');
+        });
     }
 
     // 2. Global Table Delete Action (Using Delegation for static and dynamic rows)
@@ -591,6 +609,7 @@ async function handleLogin(event) {
         const result = await res.json();
         if (result.success) {
             localStorage.setItem("alyaseen_admin", "1");
+            localStorage.setItem("alyaseen_role", result.data.role);
             window.location.href = "dashboard.html";
         } else {
             alert(result.message || "خطأ في اسم المستخدم أو كلمة المرور");
@@ -606,6 +625,7 @@ function logout() {
         // إتلاف الجلسة على السيرفر ثم مسح علامة التوجيه المحلية
         fetch('/api/auth/logout', { method: 'POST' }).finally(() => {
             localStorage.removeItem("alyaseen_admin");
+            localStorage.removeItem("alyaseen_role");
             window.location.href = "index.html";
         });
     }
@@ -616,8 +636,14 @@ async function fetchAdmin(url) {
     const res = await fetch(url);
     if (res.status === 401) {
         localStorage.removeItem("alyaseen_admin");
+        localStorage.removeItem("alyaseen_role");
         window.location.replace("index.html");
         throw new Error('unauthorized');
+    }
+    // جلسة صالحة لكن بلا صلاحية مدير (403)
+    if (res.status === 403) {
+        window.location.replace("dashboard.html");
+        throw new Error('forbidden');
     }
     return res.json();
 }
